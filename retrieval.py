@@ -1,7 +1,9 @@
 import re
 from pypdf import PdfReader
+import json
+import ollama
 
-PDF_PATH = "data/Règlement d'étude bachelor.pdf"
+PDF_PATH = "data/Reglement etude bachelor.pdf"
 
 
 def extract_text(path: str) -> str:
@@ -59,10 +61,38 @@ def split_articles(text: str) -> list[dict]:
     return articles
 
 
+def build_embeddings(articles: list[dict]) -> list[dict] :  
+    """Add an embedding vector to each article, save them in a json file"""  
+    content = []
+    for article in articles :
+        content.append(f"{article['chapter']} - Article {article['number']} - {article['title']} - {article['text']}")
+
+    response = ollama.embed(model="nomic-embed-text", input=content)
+
+    for i in range (len(articles)) : 
+        vector = response.embeddings[i]
+        articles[i]["vector"] = vector
+      
+          
+    with open("data/embeddings.json", "w", encoding="utf-8") as file:
+        json.dump(articles, file, indent=4, ensure_ascii=False)
+
+    return articles 
+
+
 if __name__ == "__main__":
     text = extract_text(PDF_PATH)
     articles = split_articles(text)
+    embeddings = build_embeddings(articles)
 
     print(f"Number of articles: {len(articles)}")
     # Regression test: this regulation has 28 articles
     assert len(articles) == 28, "Splitting did not find 28 articles"
+    for article in embeddings :
+        assert len(article["vector"]) == 768
+    
+
+
+
+
+
