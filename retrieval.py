@@ -111,19 +111,15 @@ def search(question: str, threshold: float = 0.4, top_k: int = 3) -> list[dict]:
 def search_regulation(question: str) -> str:
     """Search the official UNIGE study regulation and return the relevant articles with their sources."""
     results = search(question)
-
-    # Indice : si results est vide, renvoie une phrase qui dit qu'aucun article ne correspond
     if results == [] : 
-        return ("Aucun article ne correspond")
-    # (le LLM s'en servira pour dire « je ne sais pas »)
+        return ("Aucun article ne correspond à la question")
 
     parts = []
     for article in results:
-        # Indice : une f-string avec le numéro, le titre, le chapitre et le texte de l'article,
-        #          par exemple "Article 21 - ÉLIMINATION (IV. CONTRÔLE DES CONNAISSANCES)\n<texte>"
-        
+        parts.append(f"Article {article['number']} - {article['title']} ({article['chapter']})\n{article['text']}")
+    answer = "\n\n".join(parts)
+    return answer
 
-    # Indice : renvoie les morceaux collés avec "\n\n" entre chaque (tu connais join)
 
 if __name__ == "__main__":
     text = extract_text(PDF_PATH)
@@ -143,6 +139,9 @@ if __name__ == "__main__":
         print(f"\n{q}")
         for result in search(q, threshold=0):
             print(" ", result["number"], result["title"], round(result["score"], 3))
+    
+    print(search_regulation("Combien de fois peut-on repasser un examen ?"))
+    print(search_regulation("Quelle est la météo à Genève ?"))
 
 
 
