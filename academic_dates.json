@@ -1,0 +1,122 @@
+[
+{
+    "name" : "Année académique 2026-27",
+    "start_date" : "14/09/2026",
+    "end_date" : "19/09/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Semestre automne",
+    "start_date" : "14/09/2026",
+    "end_date" : "21/02/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Dies Academicus - Suspension des cours",
+    "start_date" : "09/10/2026",
+    "end_date" : "09/10/2026",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Délai d'inscription aux enseignements/ examens du semestre d'automne et annuels, y compris auditeurs, étudiants libres, étudiants en mobilité et autres facultés (bachelor + master)",
+    "start_date" : "12/10/2026",
+    "end_date" : "12/10/2026",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"   
+},
+{
+    "name" : "Semaine d'études libre",
+    "start_date" : "02/11/2026",
+    "end_date" : "06/11/2026",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Remise des dossiers \"projet de mobilité\" (consulter site internet des relations internationales de l'Université) ",
+    "start_date" : "19/11/2026",
+    "end_date" : "19/11/2026",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Fin des cours du premier semestre",
+    "start_date" : "18/12/2026",
+    "end_date" : "18/12/2026",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Vacances de Noël",
+    "start_date" : "18/12/2026",
+    "end_date" : "17/01/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Session d'examens février",
+    "start_date" : "18/01/2027",
+    "end_date" : "06/02/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Semestre printemps",
+    "start_date" : "22/02/2027",
+    "end_date" : "19/09/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Délai d'inscription aux enseignements / examens du semestre de printemps, y compris auditeurs, étudiants libres, étudiants de mobilité ou autres facultés (bachelor + master)",
+    "start_date" : "15/03/2027",
+    "end_date" : "15/03/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Vacances de pâques",
+    "start_date" : "25/03/2027",
+    "end_date" : "04/04/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Ascension",
+    "start_date" : "06/05/2027",
+    "end_date" : "06/05/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Pentecôte",
+    "start_date" : "17/05/2027",
+    "end_date" : "17/05/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Fin des cours du semestre de printemps",
+    "start_date" : "22/05/2027",
+    "end_date" : "22/05/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Session d'examens juin",
+    "start_date" : "07/06/2027",
+    "end_date" : "26/06/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Délai d'inscription aux examens de la session extraordinaire d'août/septembre, y compris auditeurs, étudiants libres, étudiants de mobilité ou autres facultés (bachelor + master)",
+    "start_date" : "25/07/2027",
+    "end_date" : "25/07/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Délai de demande de congé pour le semestre d'automne",
+    "start_date" : "14/08/2027",
+    "end_date" : "14/08/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Jeûne Genevois",
+    "start_date" : "09/09/2027",
+    "end_date" : "09/09/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+},
+{
+    "name" : "Session extraordinaire d'août/septembre",
+    "start_date" : "23/08/2027",
+    "end_date" : "11/09/2027",
+    "source" : "https://cui.unige.ch/files/6617/8187/9942/Calendrier_CUI_2026-27.pdf"
+}
+]
