@@ -2,8 +2,11 @@ import re
 from pypdf import PdfReader
 import json
 import ollama
+import math
 
 PDF_PATH = "data/Reglement etude bachelor.pdf"
+EMBEDDINGS_PATH = "data/embeddings.json"
+EMBED_MODEL = "bge-m3"
 
 
 def extract_text(path: str) -> str:
@@ -66,32 +69,64 @@ def build_embeddings(articles: list[dict]) -> list[dict] :
     content = []
     for article in articles :
         content.append(f"{article['chapter']} - Article {article['number']} - {article['title']} - {article['text']}")
-
-    response = ollama.embed(model="nomic-embed-text", input=content)
+    response = ollama.embed(model=EMBED_MODEL, input=content)
 
     for i in range (len(articles)) : 
         vector = response.embeddings[i]
         articles[i]["vector"] = vector
       
           
-    with open("data/embeddings.json", "w", encoding="utf-8") as file:
+    with open(EMBEDDINGS_PATH, "w", encoding="utf-8") as file:
         json.dump(articles, file, indent=4, ensure_ascii=False)
 
     return articles 
 
 
+def cosine_similarity(a: list[float], b: list[float]) -> float:
+    """Returns how close two vectors are (1 = same meaning)."""
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
+    return dot / (norm_a * norm_b)
+
+
+def search(question: str, threshold: float = 0.4, top_k: int = 3) -> list[dict]:
+    """Returns the articles closest to the question, best first, above the threshold."""
+    with open(EMBEDDINGS_PATH, encoding="utf-8") as file:
+        articles = json.load(file)
+    
+    question_vector = ollama.embed(model=EMBED_MODEL, input= question).embeddings[0]
+    for article in articles:
+        article["score"] = cosine_similarity(question_vector, article["vector"])
+    articles.sort(key=lambda article: article["score"], reverse=True)
+    
+    best = articles[:top_k]
+    results = []
+    for article in best:
+        if article["score"] >=  threshold :
+            results.append(article)
+
+    return results
+
+
 if __name__ == "__main__":
     text = extract_text(PDF_PATH)
     articles = split_articles(text)
-    embeddings = build_embeddings(articles)
-
-    print(f"Number of articles: {len(articles)}")
     # Regression test: this regulation has 28 articles
     assert len(articles) == 28, "Splitting did not find 28 articles"
-    for article in embeddings :
-        assert len(article["vector"]) == 768
-    
 
+    # Already done once, no need to recompute every time
+    # embeddings = build_embeddings(articles)
+
+    questions = [
+        "Combien de crédits faut-il pour passer en 2e année ?",
+        "Combien de fois peut-on repasser un examen ?",
+        "Quelle est la météo à Genève ?",
+    ]
+    for q in questions:
+        print(f"\n{q}")
+        for result in search(q, threshold=0):
+            print(" ", result["number"], result["title"], round(result["score"], 3))
 
 
 
