@@ -125,8 +125,9 @@ def check_progression(credits: int, grades: str = "", semesters: int = 2) -> str
     Args:
         credits: ECTS credits the student has obtained
         grades: grades as "course grade" separated by ";", for example "micro 3.5; stats 2.75"
-        semesters: semesters studied at the end of the current year
-            (1st year = 2, 2nd year = 4, 3rd year = 6). Default 2.
+        semesters: semesters completed. A student finishing 1st year
+            (asking to move to 2nd year) = 2, finishing 2nd year = 4,
+            finishing 3rd year = 6. Default 2.
     """
     lines = []
     lines.append(f"Calcul pour {semesters} semestres d'études.")
@@ -152,7 +153,9 @@ def check_progression(credits: int, grades: str = "", semesters: int = 2) -> str
                 lines.append(f"{name} {grade} : échec, mais note conservable (18 crédits au maximum) (art. 17)")
             else :
                 lines.append(f"{name} {grade} : échec, à repasser à la session extraordinaire (art. 16)")
-
+    if credits >= minimum:
+        lines.append("Conclusion : l'étudiant n'est pas éliminé et peut continuer ses études. Un cours échoué ne bloque pas le passage, il peut être repassé ou la note conservée.")
+   
     return "\n".join(lines)
 
 

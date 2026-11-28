@@ -28,7 +28,8 @@ Rules:
 - For a registration or deadline question answer with the deadline, not the exam-session dates.
 - If the tools don't give the answer, say that you couldn't find the information and advise to contact the student office.
 - If the user just says hello, introduce yourself in one sentence and say what you can help with.
-- If the question has nothing to do with UNIGE studies don't call any tool and only answer: "Désolé, je peux seulement t'aider avec le règlement d'études et le calendrier académique de l'UNIGE." """
+- If the question has nothing to do with UNIGE studies don't call any tool and only answer: "Désolé, je peux seulement t'aider avec le règlement d'études et le calendrier académique de l'UNIGE."
+- For every new question, call the tools again, even if a previous answer looks related. Never reuse articles or dates from earlier answers."""
 
 
 max_tool_calls = 4
@@ -38,6 +39,7 @@ def call_llm(history):
         messages.append({"role": msg["role"], "content": msg["content"]})
 
     toolCallsMade = 0
+    sources = []
     while True:
         response = ollama.chat(
             model=model_name,
@@ -47,12 +49,12 @@ def call_llm(history):
         
         toolCalls = response.message.tool_calls
         if not toolCalls:
-            return response.message.content
+            return response.message.content, sources
 
         messages.append(response.message)
         for call in toolCalls:
             if toolCallsMade >= max_tool_calls:
-                return "Je n'ai pas pu vérifier cette information. Réessayez."
+                return "Je n'ai pas pu vérifier cette information. Réessayez.", sources
 
             functionName = call.function.name
             arguments = call.function.arguments
@@ -61,7 +63,8 @@ def call_llm(history):
                 output = f"L'outil {functionName} n'existe pas."
             else:
                 output = function(**arguments)
-                    
+            
+            sources.append({"tool": functionName, "arguments": arguments, "output": output})
             messages.append({
                 "role": "tool",
                 "tool_name": functionName,
