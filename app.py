@@ -1,5 +1,17 @@
+# Sources panel added by William; AI used as a tutor (skeleton of show_sources).
+
 import streamlit as st
 from answer import call_llm, model_name
+
+
+def show_sources(sources):
+    """Shows the tools called by MINO and what they returned."""
+    if not sources:
+        return
+    with st.expander("Sources"):
+        for source in sources:
+            st.markdown(f"**{source['tool']}** {source['arguments']}")
+            st.text(source["output"])
 
 
 st.set_page_config(page_title="MINO", page_icon="🤖")
@@ -19,6 +31,7 @@ with st.sidebar:
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+        show_sources(msg.get("sources"))
 
 prompt = st.chat_input("Pose ta question sur le règlement ou le calendrier...")
 
@@ -29,6 +42,7 @@ if prompt:
 
     with st.chat_message("assistant"):
         with st.spinner("MINO réfléchit..."):
-            answer = call_llm(st.session_state.messages)
+            answer, sources = call_llm(st.session_state.messages)
         st.markdown(answer)
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+        show_sources(sources)
+    st.session_state.messages.append({"role": "assistant", "content": answer, "sources": sources})
