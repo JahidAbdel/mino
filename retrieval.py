@@ -164,19 +164,45 @@ if __name__ == "__main__":
     # Run once to (re)build data/embeddings.json
     # build_embeddings(articles)
 
-    questions = [
-        "Combien de crédits faut-il pour passer en 2e année ?",
-        "Combien de fois peut-on repasser un examen ?",
-        "Quelle est la météo à Genève ?",
-    ]
-    for q in questions:
-        print(f"\n{q}")
-        for result in search(q, threshold=0):
-            print(" ", result["number"], result["title"], round(result["score"], 3))
+    # questions = [
+    #     "Combien de crédits faut-il pour passer en 2e année ?",
+    #     "Combien de fois peut-on repasser un examen ?",
+    #     "Quelle est la météo à Genève ?",
+    # ]
+    # for q in questions:
+    #     print(f"\n{q}")
+    #     for result in search(q, threshold=0):
+    #         print(" ", result["number"], result["title"], round(result["score"], 3))
 
-    print(search_regulation("Combien de fois peut-on repasser un examen ?"))
-    print(search_regulation("Quelle est la météo à Genève ?"))
+    # print(search_regulation("Combien de fois peut-on repasser un examen ?"))
+    # print(search_regulation("Quelle est la météo à Genève ?"))
 
-    print(check_progression(48, "micro 3.5"))
-    print(check_progression(20, "stats 2.75; algo 4.5"))
-    print(check_progression(55, semesters=3))
+    # print(check_progression(48, "micro 3.5"))
+    # print(check_progression(20, "stats 2.75; algo 4.5"))
+    # print(check_progression(55, semesters=3))
+
+
+    # tests = [
+    #     ("Combien de fois peut-on repasser un examen ?", "20"),
+    #     ("Combien de crédits faut-il après la 1re année pour ne pas être éliminé ?", "21"),
+    #     ("Est-ce que je peux garder une note de 3,5 ?", "17"),
+    #     ("Que se passe-t-il si je rate un examen parce que je suis malade ?", "18"),
+    #     ("Combien de semestres au maximum pour finir le bachelor ?", "12"),
+    #     ("Quelle note faut-il pour valider un cours ?", "16"),
+    #     ("Qu'est-ce que je risque si je plagie un travail ?", "19"),
+    #     ("Combien de crédits faut-il pour obtenir le bachelor ?", "11"),
+    #     ("Combien de crédits faut-il pour partir en échange ?", "22"),
+    #     ("Est-ce que je peux étudier à temps partiel ?", "24"),
+    # ]
+    # for k in [3, 5]:
+    #     found = 0
+    #     for question, expected in tests:
+    #         numbers = [article["number"] for article in search(question, top_k=k)]
+            
+    #         if expected in numbers :
+    #             found += 1
+    #         else:
+    #             print(f"Ratée : {question} (attendu {expected}, trouvé {numbers})")
+    #     print(f"top_k={k} : {found}/{len(tests)} bons articles")
+    
+    # print([a["number"] for a in search("Combien de fois peut-on repasser un examen ?", top_k=5)])
