@@ -2,6 +2,8 @@ import ollama
 import json
 from pathlib import Path
 
+from retrieval import search_regulation, check_progression
+
 model_name = "qwen3:8b"
 main_prompt = """Your name is MINO and you are the UNIGE assistant for the students.
 Your job is to help the Bachelor students of the Centre Universitaire d'Informatique (CUI) with the UNIGE study regulation and the academic calendar of 2026-27.
@@ -135,15 +137,6 @@ def get_academic_dates(query: str) -> str:
         period = f"du {startDate} au {endDate}"
     
     return f"Événement: {name}\nPériode: {period}\nSource: {source}"
-
-def search_regulation(question: str) -> str:
-    """Search the official UNIGE study regulation and return the relevant articles with their sources."""
-    return "Outil pas encore disponible."
-
-
-def check_progression(credits: int, grades: str) -> str:
-    """Check if a student can move to the next year from their ECTS credits and their grades."""
-    return "Outil pas encore disponible."
 
 
 AVAILABLE_FUNCTIONS = {
