@@ -41,10 +41,10 @@ Chaque article est ensuite transformé en vecteur (embeddings) pour permettre à
 
 
 ## Évaluation
-- 10 questions-tests : le bon article est dans le top 3 pour 10/10
-- Seuil 0,4 : les vraies questions sont situées entre 0,51 et 0,60, et les questions hors sujet à 0,28 ou moins
+- 10 questions-tests : le bon article est dans le top 3 pour 10/10.
+- Seuil 0,4 : les vraies questions sont situées entre 0,51 et 0,60, et les questions hors sujet à 0,28 ou moins.
 - Choix des outils par l'agent : 6 questions sur 7 appellent le bon outil. La question en trois parties (progression + règlement + délai) n'appelle souvent que deux outils sur trois.
-- Questions hors sujet réfusées
+- Questions hors sujet refusées.
 
 ## Problèmes rencontrés
 1. nomic-embed-text était trop faible en français car conçu pour l'anglais, donc bge-m3 a été choisi comme remplaçant.
@@ -75,7 +75,7 @@ Chaque article est ensuite transformé en vecteur (embeddings) pour permettre à
 - Lenteur du modèle local (mode réflexion de qwen3) : environ 1 minute pour une question en plusieurs parties.
 - get_academic_dates cherche par mots-clés : si le modèle formule sa demande avec d'autres mots, l'outil ne trouve rien. Le calendrier ne couvre que 2026-27 et doit être mis à jour chaque année.
 - La mémoire ne garde que les questions et les réponses finales.
-- Pas de gestion des erreurs d'Ollama ni des outils : si Ollama est arrêté l'application affiche une erreur Python.
+- Pas de gestion des erreurs d'Ollama ni des outils : si Ollama est arrêté, l'application affiche une erreur Python.
 
 ## Avantages par rapport à un LLM classique
 - Les réponses s'appuient sur des documents officiels (règlement, calendrier) et citent leurs sources.
@@ -90,10 +90,10 @@ Pour les bibliothèques que je ne connaissais pas ou peu, comme ollama (embeddin
 
 Également, pour avoir un code propre et lisible, l'IA m'a indiqué les différentes conventions usuelles de Python (ou d'un autre langage utilisé) : commentaires, sauts de ligne, noms de variables précis et sans ambiguïté.
 
-Abdel : l'IA (Claude) a été utilisée pour : 
-- choisir un modèle plus adapté (qwen3:8b)
-- Explications du fonctionnement de Streamlit, de la boucle d'agent et appels d'outils avec Ollama
-- Relecture de mon code et de mes erreurs.
-- Avoir des prompts mieux construit pour éviter que l'agent fasses des erreurs. 
-- Je l'ai aussi utilisé pour les mots-clé dans `call_llm` que l'agent allait utiliser par faute de temps. 
-- Aide pourl'envoi de l'historique au modèle que j'ai ensuite relu et simplifié. 
+Abdel : l'IA (Claude) a été utilisée pour :
+- choisir un modèle plus adapté (qwen3:8b) ;
+- l'explication du fonctionnement de Streamlit, de la boucle d'agent et des appels d'outils avec Ollama ;
+- la relecture de mon code et de mes erreurs ;
+- avoir des prompts mieux construits pour éviter que l'agent fasse des erreurs ;
+- les mots-clés dans `get_academic_dates`, que l'agent allait utiliser, par manque de temps ;
+- l'aide pour l'envoi de l'historique au modèle, que j'ai ensuite relue et simplifiée.
